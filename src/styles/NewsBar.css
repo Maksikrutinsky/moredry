@@ -1,0 +1,137 @@
+.news-bar {
+  position: fixed;
+  top: 150px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, #ffffff 0%, #cc0000 25%, #ff0000 50%, #cc0000 75%, #ffffff 100%);
+  z-index: 999;
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.5);
+  transition: top 0.3s ease;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.header.scrolled ~ .App-main .news-bar {
+  top: 120px;
+}
+
+.news-bar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.8rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  direction: rtl;
+}
+
+.news-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 2px solid rgba(204, 0, 0, 0.5);
+  box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+}
+
+.news-label svg {
+  color: #cc0000;
+  animation: pulse 1.5s infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.news-label span {
+  color: #cc0000;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.news-content {
+  flex: 1;
+  height: 30px;
+  overflow: hidden;
+  position: relative;
+}
+
+.news-slider {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.news-item {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.3px;
+}
+
+.news-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .news-bar {
+    top: 200px;
+  }
+
+  .news-bar-container {
+    padding: 0.6rem 1rem;
+    gap: 1rem;
+  }
+
+  .news-label {
+    padding: 0.4rem 0.8rem;
+  }
+
+  .news-label span {
+    font-size: 0.85rem;
+  }
+
+  .news-item {
+    font-size: 0.9rem;
+  }
+
+  .news-dots {
+    display: none;
+  }
+}

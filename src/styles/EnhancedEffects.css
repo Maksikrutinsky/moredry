@@ -1,0 +1,295 @@
+/* אפקטים משופרים לכרטיסי החדשות */
+
+/* הוספת אנימציות לכל הכרטיסים */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  animation: floatingShadow 4s infinite ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotate(45deg);
+  animation: wave 3s infinite;
+}
+
+.stat-card:hover {
+  transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.08) !important;
+  box-shadow: 0 20px 60px rgba(204, 0, 0, 0.5), 0 0 50px rgba(255, 200, 200, 0.4) !important;
+}
+
+.stat-number {
+  position: relative;
+  z-index: 1;
+  animation: textGlow 3s infinite alternate;
+}
+
+/* אפקטים לסקשן העדכונים */
+.updates-section {
+  animation: colorShift 8s infinite ease-in-out;
+}
+
+.updates-section .section-title {
+  text-shadow:
+    0 0 10px rgba(204, 0, 0, 0.5),
+    0 0 20px rgba(204, 0, 0, 0.4),
+    0 0 30px rgba(204, 0, 0, 0.3) !important;
+  animation: textGlow 2.5s infinite alternate;
+}
+
+/* אפקטים מתקדמים לכרטיסי חדשות */
+.news-card {
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.news-card::before {
+  animation: newsFlash 4s infinite !important;
+}
+
+.news-card:hover {
+  transform: translateY(-15px) rotateX(3deg) rotateY(3deg) scale(1.05) !important;
+  box-shadow: 0 20px 60px rgba(204, 0, 0, 0.4), 0 0 50px rgba(255, 200, 200, 0.3) !important;
+  border-color: #cc0000 !important;
+  animation: pulseGlow 1.5s infinite;
+}
+
+/* תווית תאריך עם אפקט זוהר */
+.news-date {
+  background: linear-gradient(135deg, #cc0000 0%, #ff0000 100%) !important;
+  position: relative;
+  overflow: hidden;
+  animation: pulseGlow 2s infinite;
+}
+
+.news-date::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: newsFlash 3s infinite;
+}
+
+/* אפקטים לכרטיסי רדיו */
+.radio-card {
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+}
+
+.radio-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: lightBeam 4s infinite;
+}
+
+.radio-card:hover {
+  transform: translateY(-10px) rotateX(5deg) scale(1.08) !important;
+  box-shadow: 0 15px 40px rgba(204, 0, 0, 0.5), 0 0 60px rgba(255, 200, 200, 0.3) !important;
+  border-color: #ff0000 !important;
+}
+
+/* כפתור האזנה עם אפקט ריפל */
+.listen-btn {
+  background: linear-gradient(135deg, #cc0000 0%, #ff0000 100%) !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+}
+
+.listen-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.listen-btn:hover {
+  transform: translateY(-5px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6), 0 0 40px rgba(255, 0, 0, 0.3) !important;
+}
+
+.listen-btn:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* כפתור צפייה בסיפור */
+.view-story-btn {
+  background: linear-gradient(135deg, #cc0000 0%, #ff0000 100%) !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.3);
+  animation: pulseGlow 3s infinite;
+}
+
+.view-story-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.view-story-btn:hover {
+  transform: translateY(-5px) scale(1.1) !important;
+  box-shadow: 0 10px 40px rgba(255, 0, 0, 0.6), 0 0 60px rgba(255, 0, 0, 0.4) !important;
+}
+
+.view-story-btn:hover::after {
+  width: 400px;
+  height: 400px;
+}
+
+/* אפקטים לכרטיסי מאמרים */
+.article-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.article-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(204, 0, 0, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.article-card:hover::before {
+  left: 100%;
+}
+
+.article-card:hover {
+  transform: translateX(-8px) translateY(-5px) !important;
+  box-shadow: 0 10px 30px rgba(204, 0, 0, 0.3) !important;
+}
+
+/* אפקטים לכרטיסי סיפורים */
+.story-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.story-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(204, 0, 0, 0.05), transparent);
+  animation: wave 5s infinite;
+}
+
+.story-card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  box-shadow: 0 12px 35px rgba(204, 0, 0, 0.25) !important;
+  border-color: #cc0000 !important;
+}
+
+/* אפקטים לכרטיסי טיקטוק */
+.tiktok-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.tiktok-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.tiktok-card:hover::before {
+  left: 100%;
+}
+
+.tiktok-card:hover {
+  transform: scale(1.08) rotateZ(2deg) !important;
+  box-shadow: 0 10px 40px rgba(204, 0, 0, 0.35) !important;
+  border-color: #cc0000 !important;
+}
+
+/* אפקט זוהר לכותרות */
+.section-title {
+  position: relative;
+  animation: textGlow 3s infinite alternate;
+}
+
+/* אפקט hover לקישורים */
+.read-more {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.read-more::after {
+  content: '←';
+  margin-right: 5px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.read-more:hover::after {
+  transform: translateX(-5px);
+  animation: gentleShake 0.5s;
+}
+
+/* אנימציית כניסה לאלמנטים */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* עיכובים שונים לאלמנטים */
+.fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.5s; }
+.fade-in-up:nth-child(6) { animation-delay: 0.6s; }

@@ -1,0 +1,350 @@
+/* אנימציות ואפקטים מיוחדים */
+
+/* אנימציה של צללים נעים */
+@keyframes floatingShadow {
+  0%, 100% {
+    box-shadow: 0 10px 40px rgba(204, 0, 0, 0.3), 0 0 80px rgba(255, 200, 200, 0.2);
+    transform: translateY(0px);
+  }
+  50% {
+    box-shadow: 0 20px 60px rgba(204, 0, 0, 0.4), 0 0 100px rgba(255, 200, 200, 0.3);
+    transform: translateY(-10px);
+  }
+}
+
+/* אנימציה של גלים */
+@keyframes wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* אנימציה של זוהר פועם */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.4), 0 0 40px rgba(255, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(204, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.4);
+  }
+}
+
+/* אנימציה של הדרגת צבעים */
+@keyframes colorShift {
+  0%, 100% {
+    background: linear-gradient(135deg, rgba(255, 245, 245, 0.9) 0%, rgba(255, 235, 235, 0.9) 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, rgba(255, 235, 235, 0.9) 0%, rgba(255, 220, 220, 0.9) 100%);
+  }
+}
+
+/* אפקט ניירות מעופפים */
+.floating-papers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.paper {
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  background: linear-gradient(135deg, rgba(204, 0, 0, 0.1) 0%, rgba(255, 255, 255, 0.2) 100%);
+  border-radius: 3px;
+  animation: floatPaper 15s infinite linear;
+  opacity: 0.6;
+  box-shadow: 0 4px 8px rgba(204, 0, 0, 0.2);
+}
+
+@keyframes floatPaper {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.paper:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+.paper:nth-child(2) { left: 25%; animation-delay: 2s; animation-duration: 15s; }
+.paper:nth-child(3) { left: 40%; animation-delay: 4s; animation-duration: 13s; }
+.paper:nth-child(4) { left: 60%; animation-delay: 1s; animation-duration: 14s; }
+.paper:nth-child(5) { left: 75%; animation-delay: 3s; animation-duration: 16s; }
+.paper:nth-child(6) { left: 90%; animation-delay: 5s; animation-duration: 11s; }
+
+/* אפקט חדשות מהבהבות */
+.breaking-news-flash {
+  position: relative;
+  overflow: hidden;
+}
+
+.breaking-news-flash::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: newsFlash 3s infinite;
+}
+
+@keyframes newsFlash {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 200%;
+  }
+}
+
+/* אפקט זוהר לכפתורים */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.glow-button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* טקסט מהבהב */
+@keyframes textBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.blink-text {
+  animation: textBlink 2s infinite;
+}
+
+/* אפקט גבול נע */
+@keyframes borderMove {
+  0% {
+    border-color: #cc0000;
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.4);
+  }
+  50% {
+    border-color: #ff0000;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    border-color: #cc0000;
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.4);
+  }
+}
+
+.animated-border {
+  animation: borderMove 3s infinite;
+}
+
+/* אפקט גלילה חלקה לכרטיסים */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* אפקט hover מתקדם לכרטיסים */
+.card-3d-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-3d-hover:hover {
+  transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.05);
+  box-shadow: 0 20px 60px rgba(204, 0, 0, 0.4), 0 0 50px rgba(255, 200, 200, 0.3);
+}
+
+/* אנימציה של קרן אור */
+@keyframes lightBeam {
+  0% {
+    transform: translateX(-200%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(200%) rotate(45deg);
+  }
+}
+
+.light-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-beam::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: lightBeam 3s infinite;
+}
+
+/* אפקט רטט עדין */
+@keyframes gentleShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.shake-on-hover:hover {
+  animation: gentleShake 0.5s;
+}
+
+/* אפקט זום הדרגתי */
+@keyframes zoomPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.zoom-pulse {
+  animation: zoomPulse 4s infinite ease-in-out;
+}
+
+/* חלקיקים מרחפים */
+.floating-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(204, 0, 0, 0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatParticle 8s infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty));
+    opacity: 0;
+  }
+}
+
+.particle:nth-child(1) { left: 20%; top: 30%; --tx: 50px; --ty: -100px; animation-delay: 0s; }
+.particle:nth-child(2) { left: 40%; top: 50%; --tx: -80px; --ty: -120px; animation-delay: 1s; }
+.particle:nth-child(3) { left: 60%; top: 20%; --tx: 100px; --ty: -80px; animation-delay: 2s; }
+.particle:nth-child(4) { left: 80%; top: 60%; --tx: -60px; --ty: -150px; animation-delay: 3s; }
+.particle:nth-child(5) { left: 30%; top: 70%; --tx: 70px; --ty: -90px; animation-delay: 4s; }
+
+/* אפקט טקסט זוהר */
+.glowing-text {
+  text-shadow:
+    0 0 10px rgba(204, 0, 0, 0.5),
+    0 0 20px rgba(204, 0, 0, 0.4),
+    0 0 30px rgba(204, 0, 0, 0.3),
+    0 0 40px rgba(204, 0, 0, 0.2);
+  animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+  0% {
+    text-shadow:
+      0 0 10px rgba(204, 0, 0, 0.5),
+      0 0 20px rgba(204, 0, 0, 0.4),
+      0 0 30px rgba(204, 0, 0, 0.3);
+  }
+  100% {
+    text-shadow:
+      0 0 20px rgba(255, 0, 0, 0.6),
+      0 0 30px rgba(255, 0, 0, 0.5),
+      0 0 40px rgba(255, 0, 0, 0.4),
+      0 0 50px rgba(255, 0, 0, 0.3);
+  }
+}
+
+/* אנימציה של קונפטי */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #cc0000;
+  position: absolute;
+  animation: confettiFall 3s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti:nth-child(odd) {
+  background: linear-gradient(135deg, #cc0000, #ff0000);
+}
+
+.confetti:nth-child(even) {
+  background: linear-gradient(135deg, #ff0000, #ff6b6b);
+}
